@@ -11,6 +11,7 @@ public class UpdateEmployee {
 		// create scanner class object to save data dynamically
 		Scanner sc= new Scanner(System.in);
 		
+		// save the diverClass, url, username,password in string variables
 		String diverClass="com.mysql.cj.jdbc.Driver";
 		String url="jdbc:mysql://localhost:3306/jdbc_ps_crud";
 		String username="root";
@@ -41,19 +42,13 @@ public class UpdateEmployee {
 		preparedStatement.setDouble(2, salary);
 		
 		//id variable stores int datatype, hence we use setInt()
-		preparedStatement.setInt(3, id);;
+		preparedStatement.setInt(3, id);
 		
-		//execute update method will update the details in the database and return int value
-		// we will use int count variable to store the returned value
-		int count=preparedStatement.executeUpdate();
+		preparedStatement.execute();
+		System.out.println("Employee updated successfully using prepared statement");
 		
-		//if the conditon is true it will execute the if block 
-		//if the conditon is false it will execute the else block 
-		if (count>0) {
-			System.out.println("Employee updated successfully using prepared statement");
-		} else {
-			System.out.println("Employee not updated due to some error");
-		}	
+		//close the scanner class after finishing the input
+		sc.close();
 	}
 
 }

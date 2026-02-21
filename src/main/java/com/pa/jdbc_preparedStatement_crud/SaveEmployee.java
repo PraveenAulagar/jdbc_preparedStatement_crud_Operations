@@ -13,21 +13,26 @@ public class SaveEmployee {
 		// create scanner class object to save data dynamically
 		Scanner sc= new Scanner(System.in);
 		
-		//
+		// save the diverClass, url, username,password in string variables
 		String diverClass="com.mysql.cj.jdbc.Driver";
 		String url="jdbc:mysql://localhost:3306/jdbc_ps_crud";
 		String username="root";
 		String password="root";
 		String sql_insert_query="insert into employee values(?,?,?,?)";
+		
 		//Load the driver
 		Class.forName(diverClass);
+		
 		//Establish the connection
 		Connection connection= DriverManager.getConnection(url,username,password);
+		
 		//create prepared statement using connection
 		PreparedStatement preparedStatement= connection.prepareStatement(sql_insert_query); 
+		
 		System.out.println("enter the no. employee you want to save");
 		int enteries=sc.nextInt();
 		int count=0;
+		
 		//while loop will run untill count is smaller the enteries
 		while(count<enteries)
 		{
@@ -41,6 +46,9 @@ public class SaveEmployee {
 			String department=sc.next();
 			System.out.println("enter the employee salary");
 			double salary=sc.nextDouble();
+			
+			//close the scanner class after finishing the input
+			sc.close();
 			
 			// we have the set the parameter using column index number/ column label;
 			//here we have use column index number
